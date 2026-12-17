@@ -28,6 +28,8 @@ import QuestionBankList from '../features/questionBank/components/QuestionBankLi
 import StudentQuizList from '../features/questionBank/components/StudentQuizList'
 import QuizRunner from '../features/questionBank/components/QuizRunner'
 
+const MATH_PARTNER_URL = 'https://www.nxtsteptutoring.com/'
+
 function ClassroomPortal() {
   const [auth, setAuth] = useState(() => getStoredAuth())
 
@@ -855,6 +857,45 @@ function ClassroomPortal() {
           </div>
         )}
       </section>
+
+      {/* Mathematics Partner (Visible on Login view) */}
+      {!auth && (
+        <section className="math-partner-section" aria-labelledby="math-partner-heading">
+          <div className="math-partner-card">
+            <div className="math-partner-body">
+              <div className="math-partner-icon" aria-hidden="true">
+                <ion-icon name="calculator-outline"></ion-icon>
+              </div>
+              <div className="math-partner-content">
+                <span className="math-partner-badge">
+                  <ion-icon name="sparkles-outline"></ion-icon>
+                  <span>Recommended Math Partner</span>
+                </span>
+                <h3 id="math-partner-heading" className="h3 math-partner-title">
+                  Looking for Mathematics Tutoring?
+                </h3>
+                <p className="math-partner-text">
+                  Jivanaut Test Prep focuses exclusively on Life Sciences. If you need dedicated Mathematics support, we warmly recommend
+                  NxtStep Tutoring for personalized coaching.
+                </p>
+              </div>
+            </div>
+
+            <div className="math-partner-action">
+              <a
+                href={MATH_PARTNER_URL}
+                className="math-partner-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Contact for Maths</span>
+                <ion-icon name="arrow-forward-outline"></ion-icon>
+              </a>
+              <span className="math-partner-domain">nxtsteptutoring.com</span>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Main Dashboard Content (Visible when authenticated) */}
       {auth && (

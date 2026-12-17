@@ -3295,6 +3295,149 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
 /**
+ * Mathematics Partner Box (Mobile-first, responsive for Laptop)
+ */
+
+.math-partner-section { margin-bottom: 30px; }
+
+.math-partner-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+  padding: 20px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(144, 169, 85, 0.35);
+  background: linear-gradient(
+    135deg,
+    rgba(144, 169, 85, 0.12) 0%,
+    rgba(30, 30, 36, 0.96) 65%
+  );
+  box-shadow: var(--shadow-2);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+}
+
+.math-partner-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(144, 169, 85, 0.65);
+  box-shadow: var(--shadow-3);
+}
+
+.math-partner-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.math-partner-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 24px;
+  color: var(--mint);
+  background: rgba(144, 169, 85, 0.14);
+  border: 1px solid rgba(144, 169, 85, 0.3);
+}
+
+.math-partner-icon ion-icon { display: block; }
+
+.math-partner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.math-partner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #d9ed92;
+  background: rgba(144, 169, 85, 0.15);
+  border: 1px solid rgba(144, 169, 85, 0.32);
+  margin-bottom: 10px;
+}
+
+.math-partner-badge ion-icon {
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.math-partner-title {
+  font-size: var(--fs-3);
+  line-height: 1.35;
+  margin-bottom: 8px;
+  color: var(--white-2);
+}
+
+.math-partner-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.65;
+}
+
+.math-partner-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+}
+
+.math-partner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--mint);
+  color: #ffffff;
+  font-size: var(--fs-6);
+  font-weight: var(--fw-600);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(88, 129, 87, 0.45);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.math-partner-btn ion-icon {
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.math-partner-btn:hover {
+  background: #7c9644;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(88, 129, 87, 0.6);
+}
+
+.math-partner-btn:hover ion-icon {
+  transform: translateX(3px);
+}
+
+.math-partner-domain {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--light-gray-70);
+  letter-spacing: 0.02em;
+}
+
+
+/**
  * Availability section
  */
 
@@ -3566,6 +3709,41 @@ textarea.form-input::-webkit-resizer { display: none; }
   .stat-value {
     font-size: 28px;
   }
+
+  .math-partner-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 26px;
+  }
+
+  .math-partner-body {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .math-partner-icon {
+    width: 52px;
+    height: 52px;
+    font-size: 26px;
+  }
+
+  .math-partner-title {
+    font-size: var(--fs-2);
+  }
+
+  .math-partner-action {
+    width: auto;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .math-partner-btn {
+    width: auto;
+    padding: 12px 24px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -3578,6 +3756,15 @@ textarea.form-input::-webkit-resizer { display: none; }
   .stats-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+  }
+
+  .math-partner-card {
+    gap: 32px;
+    padding: 28px 30px;
+  }
+
+  .math-partner-text {
+    max-width: 58ch;
   }
 }
 
@@ -3964,6 +4151,41 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 [data-theme='light'] .contact-cta-card::before {
   background: var(--surface-2);
+}
+
+[data-theme='light'] .math-partner-card {
+  background: linear-gradient(
+    135deg,
+    rgba(216, 243, 220, 0.6) 0%,
+    #ffffff 72%
+  );
+  border-color: rgba(58, 90, 64, 0.25);
+}
+
+[data-theme='light'] .math-partner-card:hover {
+  border-color: rgba(58, 90, 64, 0.5);
+}
+
+[data-theme='light'] .math-partner-icon {
+  background: rgba(216, 243, 220, 0.9);
+  border-color: rgba(52, 78, 65, 0.25);
+  color: #344e41;
+}
+
+[data-theme='light'] .math-partner-badge {
+  background: #d8f3dc;
+  border-color: rgba(52, 78, 65, 0.35);
+  color: #344e41;
+}
+
+[data-theme='light'] .math-partner-btn {
+  background: #49724f;
+  box-shadow: 0 4px 14px rgba(52, 78, 65, 0.25);
+}
+
+[data-theme='light'] .math-partner-btn:hover {
+  background: #344e41;
+  box-shadow: 0 6px 20px rgba(52, 78, 65, 0.35);
 }
 
 [data-theme='light'] .sessions-table th,
